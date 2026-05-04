@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html, body {
+    background-color: #0B1220;
+    color: #E6ECF5;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgba(245, 165, 36, 0.35);
+  }
+}
+
+@layer utilities {
+  .num {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+
+  .leaflet-container {
+    background: #0B1220 !important;
+    font-family: var(--font-inter), system-ui, sans-serif !important;
+  }
+  .leaflet-tooltip {
+    background: #131A2B !important;
+    border: 1px solid #1E2A44 !important;
+    color: #E6ECF5 !important;
+    box-shadow: none !important;
+    border-radius: 0.5rem !important;
+    font-size: 0.78rem !important;
+    padding: 0.5rem 0.75rem !important;
+  }
+  .leaflet-tooltip-top:before,
+  .leaflet-tooltip-bottom:before,
+  .leaflet-tooltip-left:before,
+  .leaflet-tooltip-right:before {
+    display: none !important;
+  }
+  .leaflet-control-attribution {
+    background: rgba(11, 18, 32, 0.7) !important;
+    color: #5C6783 !important;
+    font-size: 0.66rem !important;
+  }
+  .leaflet-control-attribution a {
+    color: #8A95AD !important;
+  }
+}
