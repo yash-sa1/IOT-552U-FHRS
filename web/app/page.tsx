@@ -2,13 +2,25 @@ import { PageHeader } from "@/components/PageHeader";
 import { KpiCard } from "@/components/KpiCard";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
 import { WorklistTable } from "@/components/WorklistTable";
-import { getKpiSummary, getWorklist } from "@/lib/queries";
+import { BoroughChoroplethShell } from "@/components/BoroughChoroplethShell";
+import {
+  getBoroughKpis, getEstablishmentPoints, getKpiSummary, getWorklist,
+} from "@/lib/queries";
+import { loadBoroughsGeojson } from "@/lib/geojson";
 import { fmtDateTime, fmtInt, fmtScore } from "@/lib/format";
 
 export const revalidate = 3600;
 
 export default async function WorklistPage() {
-  const [kpi, worklist] = await Promise.all([getKpiSummary(), getWorklist(50)]);
+  const [kpi, worklist, boroughs, points, geojson] = await Promise.all([
+    getKpiSummary(),
+    getWorklist(50),
+    getBoroughKpis(),
+    getEstablishmentPoints(),
+    loadBoroughsGeojson(),
+  ]);
+
+  const top15 = worklist.slice(0, 15);
 
   return (
     <>
@@ -42,7 +54,21 @@ export default async function WorklistPage() {
         />
       </section>
 
-      <section className="space-y-3">
+      <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-2">
+          <BoroughChoroplethShell geojson={geojson} boroughs={boroughs} points={points} />
+        </div>
+        <Card className="lg:col-span-1">
+          <CardHeader>
+            <CardTitle>Top 15 priority</CardTitle>
+          </CardHeader>
+          <CardContent className="px-0 pb-0">
+            <WorklistTable rows={top15} variant="compact" />
+          </CardContent>
+        </Card>
+      </section>
+
+      <section>
         <Card>
           <CardHeader>
             <CardTitle>Top 50 priority establishments</CardTitle>
