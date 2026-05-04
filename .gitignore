@@ -1,0 +1,46 @@
+# --- Secrets ----------------------------------------------------------------
+.env
+.env.local
+*.env.local
+
+# --- Project handoff (kept out of the public repo) --------------------------
+CLAUDE.md
+CONTEXT.md
+
+# --- Python -----------------------------------------------------------------
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# --- Node / Next.js ---------------------------------------------------------
+node_modules/
+.next/
+.vercel/
+.turbo/
+out/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- IDE / OS ---------------------------------------------------------------
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
