@@ -4,6 +4,7 @@ import { Table, TBody, TD, TH, THead, TR } from "@/components/ui/Table";
 import { BusinessTypeBars } from "@/components/charts/BusinessTypeBars";
 import { getBusinessTypeConcentrations, getKpiSummary } from "@/lib/queries";
 import { fmtDateTime, fmtInt, fmtPct, fmtScore } from "@/lib/format";
+import { RISK_CLASS_FILL } from "@/lib/risk-bands";
 
 export const revalidate = 3600;
 
@@ -13,14 +14,6 @@ const RISK_CLASS_TO_WEIGHT: Record<number, number> = {
   3: 0.60,
   4: 0.80,
   5: 1.00,
-};
-
-const RISK_CLASS_FILL: Record<number, string> = {
-  1: "#3F4A66",
-  2: "#5C6783",
-  3: "#8A95AD",
-  4: "#F5A524",
-  5: "#C92A2A",
 };
 
 export default async function BusinessTypesPage() {

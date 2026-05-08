@@ -11,7 +11,7 @@ const NAV = [
   { href: "/business-types",   label: "Business Types",  icon: Boxes },
 ];
 
-export function Sidebar({ updatedAt }: { updatedAt: string | null }) {
+export function Sidebar() {
   const pathname = usePathname();
   return (
     <aside className="sticky top-0 h-screen w-60 shrink-0 border-r border-line bg-background flex flex-col">
@@ -48,11 +48,6 @@ export function Sidebar({ updatedAt }: { updatedAt: string | null }) {
           })}
         </ul>
       </nav>
-
-      <div className="px-5 py-4 border-t border-line text-[11px] text-text-tertiary">
-        <div>Data updated</div>
-        <div className="text-text-secondary num">{updatedAt ?? "unknown"}</div>
-      </div>
     </aside>
   );
 }

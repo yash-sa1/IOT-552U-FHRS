@@ -1,20 +1,13 @@
 "use client";
 
 import { Bar, BarChart, Cell, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { RISK_CLASS_FILL } from "@/lib/risk-bands";
 
 export type BusinessTypeBarRow = {
   type_name: string;
   risk_class: number;
   pct_low_rated: number | null;
   count_establishments: number;
-};
-
-const RISK_CLASS_FILL: Record<number, string> = {
-  1: "#3F4A66",
-  2: "#5C6783",
-  3: "#8A95AD",
-  4: "#F5A524",
-  5: "#C92A2A",
 };
 
 const tooltipStyle = {
