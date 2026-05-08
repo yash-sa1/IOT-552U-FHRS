@@ -182,18 +182,18 @@ CREATE TRIGGER trg_establishment_updated
 -- by fsa_authority_code on first run.
 -- ----------------------------------------------------------------------------
 INSERT INTO local_authority (fsa_authority_code, authority_name, contact_email, contact_url, scheme_type) VALUES
-    ('508', 'Brent',                      'foodsafety@brent.gov.uk',                'https://www.brent.gov.uk',                  'FHRS'),
-    ('512', 'Ealing',                     'foodsafety@ealing.gov.uk',               'https://www.ealing.gov.uk',                 'FHRS'),
-    ('516', 'Hammersmith and Fulham',     'foodsafety@lbhf.gov.uk',                 'https://www.lbhf.gov.uk',                   'FHRS'),
-    ('518', 'Harrow',                     'environmentalhealth@harrow.gov.uk',      'https://www.harrow.gov.uk',                 'FHRS'),
-    ('519', 'Hillingdon',                 'envhealth@hillingdon.gov.uk',            'https://www.hillingdon.gov.uk',             'FHRS'),
-    ('520', 'Hounslow',                   'foodsafety@hounslow.gov.uk',             'https://www.hounslow.gov.uk',               'FHRS'),
-    ('522', 'Kensington and Chelsea',     'environmentalhealth@rbkc.gov.uk',        'https://www.rbkc.gov.uk',                   'FHRS'),
+    ('504', 'Brent',                      'foodsafety@brent.gov.uk',                'https://www.brent.gov.uk',                  'FHRS'),
+    ('509', 'Ealing',                     'foodsafety@ealing.gov.uk',               'https://www.ealing.gov.uk',                 'FHRS'),
+    ('513', 'Hammersmith and Fulham',     'foodsafety@lbhf.gov.uk',                 'https://www.lbhf.gov.uk',                   'FHRS'),
+    ('515', 'Harrow',                     'environmentalhealth@harrow.gov.uk',      'https://www.harrow.gov.uk',                 'FHRS'),
+    ('517', 'Hillingdon',                 'envhealth@hillingdon.gov.uk',            'https://www.hillingdon.gov.uk',             'FHRS'),
+    ('518', 'Hounslow',                   'foodsafety@hounslow.gov.uk',             'https://www.hounslow.gov.uk',               'FHRS'),
+    ('520', 'Kensington and Chelsea',     'environmentalhealth@rbkc.gov.uk',        'https://www.rbkc.gov.uk',                   'FHRS'),
     ('533', 'Westminster',                'foodsafety@westminster.gov.uk',          'https://www.westminster.gov.uk',            'FHRS');
 
--- Note: fsa_authority_code values above are placeholders that the ingest script
--- will reconcile against the FSA Authorities API on first run, updating any
--- mismatches. This is the safer pattern than hard-coding stale values.
+-- The fsa_authority_code values above were verified against the FSA Authorities
+-- API (https://api.ratings.food.gov.uk/Authorities) and match the FileName paths
+-- of the per-authority FHRS open-data XML feeds.
 
 -- ============================================================================
 -- End of schema.sql
